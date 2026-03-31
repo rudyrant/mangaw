@@ -40,3 +40,13 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 content/sessions/
+
+.env
+.env.*
+node_modules/
+content/sessions/
+public/uploads/
+*.pem
+*.key
+*.tar.gz
+*.bak.*
