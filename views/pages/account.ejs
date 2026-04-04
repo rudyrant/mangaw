@@ -1,10 +1,10 @@
 <%- include('../partials/head', { pageTitle }) %>
 <%- include('../partials/header') %>
 <main class="shell stack-lg section-gap">
-  <section class="account-hero panel">
+  <section class="account-hero panel animate-in">
     <div class="stack-sm">
       <p class="eyebrow"><%= t('accountHeroEyebrow') %></p>
-      <h1>@<%= currentUser.username %></h1>
+      <h1 class="gradient-text">@<%= currentUser.username %></h1>
       <p class="lead"><%- t('accountSignedInAs', { email: currentUser.email, role: currentUser.role }) %></p>
       <p class="muted"><%- t('accountEmailStatus', { status: currentUser.emailVerified ? t('accountEmailVerified') : t('accountEmailUnverified') }) %><% if (currentUser.emailVerifiedAt) { %> • <%= t('accountEmailVerifiedAt', { date: new Date(currentUser.emailVerifiedAt).toLocaleString(lang === 'ka' ? 'ka-GE' : 'en-US') }) %><% } %></p>
       <% if (progressCards[0]) { %>
@@ -19,7 +19,7 @@
   </section>
 
   <% if (emailVerificationEnabled && !currentUser.emailVerified) { %>
-    <section class="panel stack-md">
+    <section class="panel stack-md animate-in">
       <div>
         <p class="eyebrow"><%= t('accountVerifyEyebrow') %></p>
         <h2><%= t('accountVerifyTitle') %></h2>
@@ -32,14 +32,14 @@
     </section>
   <% } %>
 
-  <section class="info-grid info-grid-wide">
+  <section class="info-grid info-grid-wide animate-in">
     <div class="panel info-card"><span><%= t('accountJoined') %></span><strong><%= new Date(currentUser.createdAt).toLocaleDateString(lang === 'ka' ? 'ka-GE' : 'en-US') %></strong></div>
-    <div class="panel info-card"><span><%= t('accountSeriesAvailable') %></span><strong><%= stats.seriesCount %></strong></div>
-    <div class="panel info-card"><span><%= t('accountChaptersAvailable') %></span><strong><%= stats.chapterCount %></strong></div>
-    <div class="panel info-card"><span><%= t('accountFeaturedCount') %></span><strong><%= stats.featuredCount %></strong></div>
+    <div class="panel info-card"><span><%= t('accountSeriesAvailable') %></span><strong class="gradient-text"><%= stats.seriesCount %></strong></div>
+    <div class="panel info-card"><span><%= t('accountChaptersAvailable') %></span><strong class="gradient-text"><%= stats.chapterCount %></strong></div>
+    <div class="panel info-card"><span><%= t('accountFeaturedCount') %></span><strong class="gradient-text"><%= stats.featuredCount %></strong></div>
   </section>
 
-  <section class="account-columns">
+  <section class="account-columns animate-in">
     <div class="panel stack-md">
       <div>
         <p class="eyebrow"><%= t('accountBookmarksEyebrow') %></p>
@@ -75,7 +75,7 @@
     </div>
   </section>
 
-  <section class="panel stack-md">
+  <section class="panel stack-md animate-in">
     <div>
       <p class="eyebrow"><%= t('accountSecurityEyebrow') %></p>
       <h2><%= t('accountSecurityTitle') %></h2>

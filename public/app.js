@@ -47,12 +47,44 @@ function writeStore(key, value) {
   localStorage.setItem(key, JSON.stringify(value));
 }
 
+/* ── Scroll-triggered animations ────────────────────────── */
+(function scrollAnimations() {
+  const elements = document.querySelectorAll('.animate-in');
+  if (!elements.length) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  elements.forEach((el) => observer.observe(el));
+})();
+
+/* ── Mobile hamburger toggle ────────────────────────────── */
+(function mobileNav() {
+  const toggle = document.querySelector('#nav-toggle');
+  if (!toggle) return;
+  // Close the menu when clicking a link inside the collapsible nav
+  document.querySelectorAll('.nav-collapsible a, .nav-collapsible button[type="submit"]').forEach((link) => {
+    link.addEventListener('click', () => { toggle.checked = false; });
+  });
+})();
+
+/* ── Library filters & sort ─────────────────────────────── */
 (function libraryFilters() {
   const search = document.querySelector("#library-search");
   const genre = document.querySelector("#library-genre");
+  const sort = document.querySelector("#library-sort");
+  const grid = document.querySelector("#series-grid");
   const cards = [...document.querySelectorAll(".searchable-series")];
   const empty = document.querySelector("#empty-library");
-  if (!search || !genre || !cards.length) return;
+  if (!search || !genre || !cards.length || !grid) return;
+
+  const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
 
   const update = () => {
     const query = search.value.trim().toLowerCase();
@@ -68,10 +100,27 @@ function writeStore(key, value) {
     empty?.classList.toggle("hidden", visible !== 0);
   };
 
+  const sortCards = () => {
+    const sortValue = sort ? sort.value : 'default';
+    const sorted = [...cards];
+
+    if (sortValue === 'name') {
+      sorted.sort((a, b) => collator.compare(a.dataset.title || '', b.dataset.title || ''));
+    } else if (sortValue === 'chapters') {
+      sorted.sort((a, b) => Number(b.dataset.chapters || 0) - Number(a.dataset.chapters || 0));
+    } else if (sortValue === 'updated') {
+      sorted.sort((a, b) => new Date(b.dataset.updated || 0).getTime() - new Date(a.dataset.updated || 0).getTime());
+    }
+
+    sorted.forEach((card) => grid.appendChild(card));
+  };
+
   search.addEventListener("input", update);
   genre.addEventListener("change", update);
+  if (sort) sort.addEventListener("change", () => { sortCards(); update(); });
 })();
 
+/* ── Guest bookmark buttons ─────────────────────────────── */
 (function guestBookmarkButtons() {
   const buttons = [...document.querySelectorAll("[data-bookmark-mode='guest']")];
   if (!buttons.length) return;
@@ -279,4 +328,14 @@ function getLatestHistoryBySeries() {
       chapterLabel: reader.chapterLabel,
     }),
   }).catch(() => {});
+})();
+
+/* ── Back to top smooth scroll ──────────────────────────── */
+(function backToTop() {
+  const link = document.querySelector('.back-to-top');
+  if (!link) return;
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 })();

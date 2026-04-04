@@ -7,8 +7,8 @@
         <h1><%= series.title %> • <%= lang === 'ka' ? 'თავი' : 'Chapter' %> <%= chapter.number %></h1>
       </div>
       <div class="button-row">
-        <% if (previous) { %><a href="/read/<%= series.slug %>/<%= previous.slug %>" class="button button-secondary"><%= t('readerPrev') %></a><% } %>
-        <% if (nextChapter) { %><a href="/read/<%= series.slug %>/<%= nextChapter.slug %>" class="button button-primary"><%= t('readerNext') %></a><% } %>
+        <% if (previous) { %><a href="/read/<%= series.slug %>/<%= previous.slug %>" class="button button-secondary button-small"><%= t('readerPrev') %></a><% } %>
+        <% if (nextChapter) { %><a href="/read/<%= series.slug %>/<%= nextChapter.slug %>" class="button button-primary button-small"><%= t('readerNext') %> →</a><% } %>
       </div>
     </div>
     <div class="reader-mode-shell">
@@ -54,7 +54,7 @@
       <div class="button-row reader-endcap-actions">
         <% if (previous) { %><a href="/read/<%= series.slug %>/<%= previous.slug %>" class="button button-secondary"><%= t('readerPrevFull') %></a><% } %>
         <a href="/series/<%= series.slug %>" class="button button-secondary"><%= t('readerSeriesPage') %></a>
-        <% if (nextChapter) { %><a href="/read/<%= series.slug %>/<%= nextChapter.slug %>" class="button button-primary"><%= t('readerNextFull') %></a><% } %>
+        <% if (nextChapter) { %><a href="/read/<%= series.slug %>/<%= nextChapter.slug %>" class="button button-primary"><%= t('readerNextFull') %> →</a><% } %>
       </div>
     </div>
   </section>

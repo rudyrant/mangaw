@@ -1,12 +1,12 @@
 <%- include('../partials/head', { pageTitle }) %>
 <%- include('../partials/header') %>
 <main class="shell stack-lg section-gap">
-  <section class="panel detail-hero">
+  <section class="panel detail-hero animate-in">
     <img src="<%= series.bannerImage %>" alt="<%= series.title %> banner" class="detail-banner" />
     <div class="detail-grid">
       <img src="<%= series.coverImage %>" alt="<%= series.title %> cover" class="detail-cover" />
       <div class="stack-md">
-        <div class="tag-row wrap">
+        <div class="tag-row">
           <span class="chip chip-accent"><%= series.type %></span>
           <span class="chip"><%= series.status %></span>
           <% series.genres.forEach((genre) => { %><span class="chip"><%= genre %></span><% }) %>
@@ -47,7 +47,7 @@
     </div>
   </section>
 
-  <section class="stack-md">
+  <section class="stack-md animate-in">
     <div class="section-heading">
       <div>
         <p class="eyebrow">Chapters</p>
